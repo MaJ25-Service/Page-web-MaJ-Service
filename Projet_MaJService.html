@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaJ Service - Accompagnement Digital pour Particuliers et Entreprises</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables CSS pour une cohérence globale */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header et Navigation */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.9)), url('https://source.unsplash.com/random/1600x900/?technology,digital') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            margin-left: 10px;
+        }
+
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+
+        /* Services Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        .about-image {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 8px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Founder Section */
+        .founder {
+            background-color: white;
+        }
+
+        .founder-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .founder-text h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .founder-text h3 {
+            font-size: 1.5rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .founder-text p {
+            margin-bottom: 20px;
+            text-align: left;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .founder-quote {
+            font-style: italic;
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            position: relative;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .founder-quote:before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: var(--light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            padding: 0 0 30px;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--secondary);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Populaire';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-header .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .pricing-header .period {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .pricing-features {
+            padding: 30px 20px;
+            list-style: none;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        /* Clients Section */
+        .clients {
+            text-align: center;
+        }
+
+        .clients-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .client-logo {
+            width: 150px;
+            height: 80px;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .client-logo:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .testimonial-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            overflow: hidden;
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Registration Section */
+        .registration {
+            background-color: var(--light);
+        }
+
+        .registration-form {
+            background-color: white;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-footer p {
+            margin-top: 15px;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: 20px 0;
+            }
+            
+            nav ul.show {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 0;
+                text-align: center;
+            }
+            
+            nav ul li a {
+                display: block;
+                padding: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .registration-form {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            
+            .btn-accent {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-placeholder" style="width: 50px; height: 50px; background: linear-gradient(45deg, var(--secondary), var(--primary)); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">MJS</div>
+                <div class="logo-text">MaJ <span>Service</span></div>
+            </div>
+            <nav>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul>
+                    <li><a href="#" class="nav-link" data-target="accueil">Accueil</a></li>
+                    <li><a href="#" class="nav-link" data-target="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-target="apropos">À propos</a></li>
+                    <li><a href="#" class="nav-link" data-target="fondateur">Le Fondateur</a></li>
+                    <li><a href="#" class="nav-link" data-target="tarifs">Tarifs Formation</a></li>
+                    <li><a href="#" class="nav-link" data-target="inscription">Inscription</a></li>
+                    <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Sections -->
+    <main>
+        <!-- Accueil Section -->
+        <section id="accueil" class="page-section active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container">
+                    <h1>Votre partenaire pour la transformation digitale</h1>
+                    <p>MaJ Service accompagne particuliers et entreprises dans leurs projets informatiques, de formation et multimédia avec expertise et innovation.</p>
+                    <a href="#" class="btn nav-link" data-target="services">Découvrir nos services</a>
+                    <a href="#" class="btn btn-accent nav-link" data-target="inscription">S'inscrire</a>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <section class="section" id="services-preview">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Nos Services</h2>
+                        <p>Découvrez notre gamme complète de services pour répondre à tous vos besoins digitaux</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3>Solutions Informatiques</h3>
+                            <p>Conseil, développement et maintenance de solutions informatiques sur mesure pour optimiser vos processus métier.</p>
+                            <a href="#" class="btn nav-link" data-target="services">En savoir plus</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>Formation Digitale</h3>
+                            <p>Formations adaptées à tous les niveaux pour maîtriser les outils numériques et accélérer votre transformation digitale.</p>
+                            <a href="#" class="btn nav-link" data-target="services">En savoir plus</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-photo-video"></i>
+                            </div>
+                            <h3>Solutions Multimédia</h3>
+                            <p>Création de contenu visuel, montage vidéo, design graphique et solutions audiovisuelles pour valoriser votre communication.</p>
+                            <a href="#" class="btn nav-link" data-target="services">En savoir plus</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Clients Section -->
+            <section class="section clients" id="clients-preview">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Ils nous font confiance</h2>
+                        <p>Découvrez quelques-uns de nos clients satisfaits</p>
+                    </div>
+                    <div class="clients-logos">
+                        <div class="client-logo">Client 1</div>
+                        <div class="client-logo">Client 2</div>
+                        <div class="client-logo">Client 3</div>
+                        <div class="client-logo">Client 4</div>
+                        <div class="client-logo">Client 5</div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Services Section (Page complète) -->
+        <section id="services" class="page-section">
+            <div class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Nos Services</h2>
+                        <p>Découvrez notre gamme complète de services pour répondre à tous vos besoins digitaux</p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <h3>Solutions Informatiques</h3>
+                            <p>Conseil, développement et maintenance de solutions informatiques sur mesure pour optimiser vos processus métier.</p>
+                            <ul style="text-align: left; margin: 15px 0; color: #666;">
+                                <li>Développement d'applications web et mobiles</li>
+                                <li>Infrastructure et réseau</li>
+                                <li>Maintenance et support technique</li>
+                                <li>Solutions de cybersécurité</li>
+                            </ul>
+                            <a href="#contact" class="btn nav-link" data-target="contact">Demander un devis</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3>Formation Digitale</h3>
+                            <p>Formations adaptées à tous les niveaux pour maîtriser les outils numériques et accélérer votre transformation digitale.</p>
+                            <ul style="text-align: left; margin: 15px 0; color: #666;">
+                                <li>Formation bureautique (Word, Excel, PowerPoint)</li>
+                                <li>Formation aux outils collaboratifs</li>
+                                <li>Ateliers de sensibilisation à la cybersécurité</li>
+                                <li>Formation au marketing digital</li>
+                            </ul>
+                            <a href="#tarifs" class="btn nav-link" data-target="tarifs">Voir nos tarifs</a>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-photo-video"></i>
+                            </div>
+                            <h3>Solutions Multimédia</h3>
+                            <p>Création de contenu visuel, montage vidéo, design graphique et solutions audiovisuelles pour valoriser votre communication.</p>
+                            <ul style="text-align: left; margin: 15px 0; color: #666;">
+                                <li>Création de sites web et design UX/UI</li>
+                                <li>Production vidéo et montage</li>
+                                <li>Design graphique (logos, affiches, brochures)</li>
+                                <li>Solutions audiovisuelles pour événements</li>
+                            </ul>
+                            <a href="#contact" class="btn nav-link" data-target="contact">Discuter de mon projet</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="apropos" class="page-section">
+            <section class="section about">
+                <div class="container">
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h2>À propos de MaJ Service</h2>
+                            <p>Fondée en 2010, MaJ Service est une entreprise polyvalente spécialisée dans l'accompagnement digital des particuliers et des entreprises. Notre mission est de faciliter votre transition numérique grâce à des solutions innovantes et adaptées à vos besoins spécifiques.</p>
+                            <p>Notre équipe d'experts passionnés met à votre disposition son savoir-faire dans trois domaines complémentaires : l'informatique, la formation et le multimédia. Nous croyons en une approche personnalisée pour chaque client, garantissant des résultats concrets et durables.</p>
+                            <p>Que vous soyez une petite entreprise cherchant à optimiser vos processus, un particulier souhaitant améliorer ses compétences numériques, ou une organisation ayant besoin de solutions multimédias percutantes, MaJ Service est votre partenaire de confiance.</p>
+                            <a href="#contact" class="btn nav-link" data-target="contact">Prendre rendez-vous</a>
+                        </div>
+                        <div class="about-image">
+                            Équipe MaJ Service
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Founder Section -->
+        <section id="fondateur" class="page-section">
+            <section class="section founder">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Notre Fondateur</h2>
+                        <p>Découvrez la vision derrière MaJ Service</p>
+                    </div>
+                    <div class="founder-content">
+                        <div class="founder-text">
+                            <h2>Sergio Nico</h2>
+                            <h3>Fondateur de MaJ Service</h3>
+                            <p>Sergio Nico, jeune entrepreneur passionné par le numérique et l'innovation, est le fondateur de MaJ Service. Fort d'une vision claire : rendre la connexion et les services technologiques accessibles à tous, il a lancé ce projet pour répondre aux besoins réels des communautés locales.</p>
+                            <p>Curieux, autodidacte et animé par la volonté de créer un impact durable, il transforme chaque défi en opportunité d'apprentissage et de croissance.</p>
+                            <p>Son approche centrée sur l'humain et son engagement envers l'excellence ont permis à MaJ Service de se développer rapidement et de gagner la confiance de nombreux clients, tant particuliers que professionnels.</p>
+                            <div class="founder-quote">
+                                "Je crois fermement que la technologie doit être un outil au service de tous, et non une barrière. C'est cette conviction qui guide chaque jour notre travail chez MaJ Service."
+                            </div>
+                            <a href="#contact" class="btn nav-link" data-target="contact">Échanger avec Sergio</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="tarifs" class="page-section">
+            <section class="section pricing">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Tarifs des Formations</h2>
+                        <p>Découvrez nos packs de formation adaptés à vos besoins et à votre budget</p>
+                    </div>
+                    <div class="pricing-grid">
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Pack Essentiel</h3>
+                                <div class="price">100.000 Ar</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> 2 formations au choix (3h chacune)</li>
+                                <li><i class="fas fa-check"></i> Supports de cours numériques</li>
+                                <li><i class="fas fa-check"></i> Accès à la plateforme 1 mois</li>
+                                <li><i class="fas fa-check"></i> Exercices pratiques</li>
+                                <li><i class="fas fa-times"></i> Accompagnement personnalisé</li>
+                                <li><i class="fas fa-times"></i> Certification</li>
+                                <li><i class="fas fa-times"></i> Support après formation</li>
+                            </ul>
+                            <a href="#inscription" class="btn nav-link" data-target="inscription">Choisir ce pack</a>
+                        </div>
+                        <div class="pricing-card featured">
+                            <div class="pricing-header">
+                                <h3>Pack Professionnel</h3>
+                                <div class="price">170.000 Ar</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> 5 formations au choix (3h chacune)</li>
+                                <li><i class="fas fa-check"></i> Supports de cours complets</li>
+                                <li><i class="fas fa-check"></i> Accès à la plateforme 3 mois</li>
+                                <li><i class="fas fa-check"></i> Exercices pratiques avancés</li>
+                                <li><i class="fas fa-check"></i> Accompagnement personnalisé (2h)</li>
+                                <li><i class="fas fa-check"></i> Certification reconnue</li>
+                                <li><i class="fas fa-times"></i> Support prioritaire</li>
+                            </ul>
+                            <a href="#inscription" class="btn nav-link" data-target="inscription">Choisir ce pack</a>
+                        </div>
+                        <div class="pricing-card">
+                            <div class="pricing-header">
+                                <h3>Pack Entreprise</h3>
+                                <div class="price">250.000 Ar</div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fas fa-check"></i> Formations illimitées (3 mois)</li>
+                                <li><i class="fas fa-check"></i> Supports personnalisés</li>
+                                <li><i class="fas fa-check"></i> Accès à la plateforme 6 mois</li>
+                                <li><i class="fas fa-check"></i> Projets pratiques encadrés</li>
+                                <li><i class="fas fa-check"></i> Accompagnement sur mesure (5h)</li>
+                                <li><i class="fas fa-check"></i> Certifications avancées</li>
+                                <li><i class="fas fa-check"></i> Support prioritaire 7j/7</li>
+                            </ul>
+                            <a href="#inscription" class="btn nav-link" data-target="inscription">Choisir ce pack</a>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <p>Vous avez des besoins spécifiques ? <a href="#contact" class="nav-link" data-target="contact" style="color: var(--secondary); font-weight: 600;">Contactez-nous</a> pour une formation sur mesure.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="inscription" class="page-section">
+            <section class="section registration">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Inscription aux Formations</h2>
+                        <p>Rejoignez nos formations et développez vos compétences digitales</p>
+                    </div>
+                    <div class="registration-form">
+                        <form id="registrationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">Prénom *</label>
+                                    <input type="text" id="firstName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Nom *</label>
+                                    <input type="text" id="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Adresse email *</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Téléphone *</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="formationPack">Pack de formation *</label>
+                                <select id="formationPack" class="form-control" required>
+                                    <option value="">Sélectionnez un pack</option>
+                                    <option value="essentiel">Pack Essentiel - 100.000 Ar</option>
+                                    <option value="professionnel">Pack Professionnel - 170.000 Ar</option>
+                                    <option value="entreprise">Pack Entreprise - 250.000 Ar</option>
+                                    <option value="surmesure">Formation sur mesure</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message ou questions supplémentaires</label>
+                                <textarea id="message" class="form-control" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn" style="width: 100%;">S'inscrire maintenant</button>
+                            </div>
+                            <div class="form-footer">
+                                <p>Vous recevrez une confirmation par email dans les 24 heures.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section">
+            <section class="section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Contactez-nous</h2>
+                        <p>N'hésitez pas à nous contacter pour discuter de votre projet</p>
+                    </div>
+                    <div class="contact-content">
+                        <div class="contact-info">
+                            <h3>Informations de contact</h3>
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div>
+                                        <p><strong>Adresse</strong></p>
+                                        <p>Lot 80F P/elle 21/22 Ambolomadinika Toamasina</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <p><strong>Téléphone</strong></p>
+                                        <p>+261 34 16 675 93</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div>
+                                        <p><strong>Email</strong></p>
+                                        <p>majservice25@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </div>
+                                    <div>
+                                        <p><strong>WhatsApp</strong></p>
+                                        <p>+261 33 58 012 62</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <div>
+                                        <p><strong>Horaires d'ouverture</strong></p>
+                                        <p>Lun - Ven: 8h00 - 18h00<br>Sam: 8h00 - 12h00</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="social-links">
+                                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <form>
+                                <div class="form-group">
+                                    <label for="contactName">Nom complet</label>
+                                    <input type="text" id="contactName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Adresse email</label>
+                                    <input type="email" id="contactEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactSubject">Sujet</label>
+                                    <input type="text" id="contactSubject" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactMessage">Message</label>
+                                    <textarea id="contactMessage" class="form-control" required></textarea>
+                                </div>
+                                <button type="submit" class="btn">Envoyer le message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MaJ Service</h3>
+                    <p>Votre partenaire de confiance pour la transformation digitale. Nous accompagnons particuliers et entreprises dans leurs projets informatiques, de formation et multimédia.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-target="accueil">Accueil</a></li>
+                        <li><a href="#" class="nav-link" data-target="services">Services</a></li>
+                        <li><a href="#" class="nav-link" data-target="apropos">À propos</a></li>
+                        <li><a href="#" class="nav-link" data-target="fondateur">Le Fondateur</a></li>
+                        <li><a href="#" class="nav-link" data-target="tarifs">Tarifs Formation</a></li>
+                        <li><a href="#" class="nav-link" data-target="inscription">Inscription</a></li>
+                        <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Nos services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Solutions Informatiques</a></li>
+                        <li><a href="#">Formation Digitale</a></li>
+                        <li><a href="#">Solutions Multimédia</a></li>
+                        <li><a href="#">Conseil en Transformation Digitale</a></li>
+                        <li><a href="#">Support Technique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Lot 80F P/elle 21/22 Ambolomadinika Toamasina</li>
+                        <li><i class="fas fa-phone"></i> +261 34 16 675 93</li>
+                        <li><i class="fas fa-envelope"></i> majservice25@gmail.com</li>
+                        <li><i class="fab fa-whatsapp"></i> +261 33 58 012 62</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MaJ Service. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation entre les pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('data-target');
+                
+                // Masquer toutes les sections
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Afficher la section cible
+                document.getElementById(target).classList.add('active');
+                
+                // Fermer le menu mobile si ouvert
+                document.querySelector('nav ul').classList.remove('show');
+                
+                // Scroll vers le haut
+                window.scrollTo(0, 0);
+            });
+        });
+
+        // Menu mobile
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+
+        // Fermer le menu mobile en cliquant sur un lien
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('nav ul').classList.remove('show');
+            });
+        });
+
+        // Animation au défilement
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Gestion du formulaire d'inscription
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre inscription ! Nous vous contacterons dans les plus brefs délais.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
